@@ -1,6 +1,13 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap");
 
+:root {
+  --rb-navy: #0a1e5e;
+  --rb-dark-navy: #050e2d;
+  --rb-red: #e51a31;
+  --rb-yellow: #f4c114;
+}
+
 body {
   font-family: "Inter", sans-serif;
   color: #f8f9fa;
@@ -18,14 +25,7 @@ h6,
   font-family: "Outfit", sans-serif;
 }
 
-/* Renkler */
-:root {
-  --rb-navy: #0a1e5e;
-  --rb-dark-navy: #050e2d;
-  --rb-red: #e51a31;
-  --rb-yellow: #f4c114;
-}
-
+/* Colors */
 .bg-navy {
   background: var(--rb-navy);
 }
@@ -50,19 +50,32 @@ h6,
   color: var(--rb-red);
 }
 
-/* Hero */
+/* Hero Section */
 .hero-section {
   min-height: 100vh;
 
-  /* GitHub Pages uyumlu göreceli görsel yolu */
-  background-image: url("./images/hero.jpg");
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(5, 14, 45, 0.65) 0%,
+      rgba(5, 14, 45, 0.25) 55%,
+      rgba(5, 14, 45, 0.05) 100%
+    ),
+    url("https://waac08.github.io/red-bull-racing-website/images/hero.jpg");
 
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
   position: relative;
 }
 
+/* Overlay */
+.hero-overlay {
+  display: none;
+}
+
+/* Buttons */
 .btn-red {
   border-width: 2px;
   transition: all 0.2s;
@@ -80,7 +93,7 @@ h6,
 }
 
 .btn-outline-light:hover {
-  background: #ffff;
+  background: #ffffff;
   color: var(--rb-navy);
 }
 
@@ -88,17 +101,7 @@ h6,
   background: #c01428;
 }
 
-.hero-overlay {
-  background: linear-gradient(
-    to right,
-    rgba(5, 14, 45, 0.95) 0%,
-    rgba(5, 14, 45, 0.6) 50%,
-    rgba(5, 14, 45, 0.1) 100%
-  );
-  position: absolute;
-  inset: 0;
-}
-
+/* Typography */
 .fw-black {
   font-weight: 900;
 }
@@ -111,16 +114,18 @@ h6,
   letter-spacing: 0.1em;
 }
 
-/* Kartlar */
+/* Statistics Cards */
 .stat-card {
   background: linear-gradient(
     145deg,
     rgba(10, 30, 94, 0.6),
     rgba(5, 14, 45, 0.09)
   );
+
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* Decorative Line */
 .line {
   width: 60px;
   height: 4px;
@@ -128,6 +133,7 @@ h6,
   border-radius: 2px;
 }
 
+/* Driver Numbers */
 .driver-number {
   position: absolute;
   top: -40px;
@@ -139,6 +145,7 @@ h6,
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
 }
 
+/* Sponsors */
 .sponsor {
   background: #f8f9fa;
   filter: grayscale(100%);
@@ -151,6 +158,24 @@ h6,
   filter: none;
 }
 
+/* Links */
 a {
   text-decoration: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 85vh;
+    background-position: center;
+    background-attachment: scroll;
+  }
+
+  .spacing {
+    padding-block: 3rem;
+  }
+
+  .driver-number {
+    font-size: 3rem;
+  }
 }
